@@ -209,6 +209,125 @@ a {
   background-color: #143326;
 }
 
+.primary-nav-account {
+  border: 1px solid #e4d7b8;
+  background-color: #f2e7d2;
+  color: #694608;
+}
+
+.primary-nav-account:hover {
+  background-color: #ead9b5;
+}
+
+.account-header,
+.account-panel {
+  border: 1px solid #e3dfd5;
+  border-radius: 1.25rem;
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgb(31 41 55 / 5%);
+}
+
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.account-signout {
+  border: 1px solid #788579;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.account-signout:hover {
+  background-color: #f1eee7;
+}
+
+.account-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.account-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.account-action-link,
+.account-empty-state a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1b4332;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.account-record-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.account-record {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid #e3dfd5;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background-color: #fbfaf7;
+}
+
+.account-record-icon,
+.account-donation-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border-radius: 1rem;
+  background-color: #e6eee6;
+  color: #1b4332;
+}
+
+.account-donation-icon {
+  background-color: #f2e7d2;
+  color: #694608;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.account-status {
+  border: 1px solid #d5dfd2;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  background-color: #edf1e9;
+  color: #1b4332;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.account-empty-state {
+  border: 1px dashed #a9b5a5;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background-color: #fbfaf7;
+  color: #3f4b43;
+}
+
+.account-empty-state a {
+  margin-top: 0.5rem;
+}
+
 .home-hero {
   position: relative;
   overflow: hidden;
@@ -455,6 +574,12 @@ a {
 }
 
 @media (max-width: 640px) {
+  .account-header,
+  .account-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .home-hero-art {
     border-radius: 38% 38% 1.5rem 1.5rem;
   }

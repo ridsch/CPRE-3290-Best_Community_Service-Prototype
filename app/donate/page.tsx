@@ -1,18 +1,68 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore, type MouseEvent } from 'react';
 import Link from 'next/link';
+import {
+  getAccountDataSnapshot,
+  getServerAccountDataSnapshot,
+  parseAccountDataSnapshot,
+  saveDonation,
+  subscribeToAccountChanges,
+} from '../lib/accountStorage';
 
 const presetAmounts = [25, 50, 100, 250];
 
 export default function DonatePage() {
+  const accountSnapshot = useSyncExternalStore(
+    subscribeToAccountChanges,
+    getAccountDataSnapshot,
+    getServerAccountDataSnapshot
+  );
+  const accountData = parseAccountDataSnapshot(accountSnapshot);
   const [selectedAmount, setSelectedAmount] = useState<number | 'custom'>(50);
   const [customAmount, setCustomAmount] = useState('');
   const [frequency, setFrequency] = useState<'one-time' | 'monthly'>('one-time');
   const [anonymous, setAnonymous] = useState(false);
+  const [donorEmailOverride, setDonorEmailOverride] = useState<string>();
+  const [cardNameOverride, setCardNameOverride] = useState<string>();
+  const [error, setError] = useState('');
+  const donorEmail = donorEmailOverride ?? accountData.user?.email ?? '';
+  const cardName = cardNameOverride ?? accountData.user?.name ?? '';
 
   const amount =
     selectedAmount === 'custom' ? Number(customAmount) || 0 : selectedAmount;
+
+  const handleDonation = (event: MouseEvent<HTMLAnchorElement>) => {
+    const email = donorEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      event.preventDefault();
+      setError('Enter a valid email address so you can find this donation in your account.');
+      return;
+    }
+    if (amount <= 0) {
+      event.preventDefault();
+      setError('Enter a donation amount greater than zero.');
+      return;
+    }
+
+    try {
+      saveDonation({
+        id: `${Date.now()}`,
+        email,
+        amount,
+        frequency,
+        anonymous,
+        createdAt: new Date().toISOString(),
+      });
+    } catch (caughtError) {
+      event.preventDefault();
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : 'Unable to save this donation record. Please try again.'
+      );
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -122,12 +172,28 @@ export default function DonatePage() {
             <h2 className="text-lg font-semibold text-gray-900 mb-4">Payment Information</h2>
             <div className="space-y-4">
               <div>
+                <label htmlFor="donorEmail" className="block text-sm font-medium text-gray-700 mb-2">
+                  Email Address for Your Receipt
+                </label>
+                <input
+                  id="donorEmail"
+                  type="email"
+                  required
+                  value={donorEmail}
+                  onChange={(e) => setDonorEmailOverride(e.target.value)}
+                  placeholder="jane@example.com"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                />
+              </div>
+              <div>
                 <label htmlFor="cardName" className="block text-sm font-medium text-gray-700 mb-2">
                   Name on Card
                 </label>
                 <input
                   id="cardName"
                   type="text"
+                  value={cardName}
+                  onChange={(e) => setCardNameOverride(e.target.value)}
                   placeholder="Jane Doe"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
                 />
@@ -175,9 +241,16 @@ export default function DonatePage() {
           <Link
             href={`/donate/thank-you?amount=${amount}&frequency=${frequency}&anonymous=${anonymous}`}
             className="block w-full text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 transition-colors"
+            onClick={handleDonation}
           >
             Donate {amount > 0 ? `$${amount}` : ''}
           </Link>
+
+          {error && (
+            <p role="alert" className="text-red-700 text-center">
+              {error}
+            </p>
+          )}
 
           <p className="text-xs text-gray-500 text-center">
             This is a mock payment form for demonstration purposes. No charges will be made.

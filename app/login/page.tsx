@@ -1,14 +1,39 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import {
+  displayNameFromEmail,
+  getAccountData,
+  saveAccountUser,
+} from '../lib/accountStorage';
 
 export default function LoginPage() {
   const router = useRouter();
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    router.push('/');
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get('email')).trim().toLowerCase();
+
+    try {
+      const savedRequest = getAccountData().requests.find(
+        (request) => request.email.toLowerCase() === email && request.name.trim()
+      );
+      saveAccountUser({
+        name: savedRequest?.name ?? displayNameFromEmail(email),
+        email,
+      });
+      router.push('/account');
+    } catch (caughtError) {
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : 'Unable to open your demo account. Please try again.'
+      );
+    }
   };
 
   return (
@@ -55,7 +80,17 @@ export default function LoginPage() {
             >
               Log In
             </button>
+            {error && (
+              <p role="alert" className="text-red-700">
+                {error}
+              </p>
+            )}
           </form>
+
+          <p className="mt-5 text-sm text-gray-600">
+            Demo sign-in only. Your password is not stored or verified, and account history stays
+            in this browser.
+          </p>
 
           <div className="mt-6 text-center">
             <Link href="/volunteer" className="text-sm text-blue-600 hover:text-blue-700">

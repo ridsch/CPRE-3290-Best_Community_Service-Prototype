@@ -1,7 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
+import {
+  getAccountDataSnapshot,
+  getServerAccountDataSnapshot,
+  parseAccountDataSnapshot,
+  saveServiceRequest,
+  subscribeToAccountChanges,
+} from '../lib/accountStorage';
 
 const serviceOptions = [
   'Event & Space Rental',
@@ -12,25 +19,53 @@ const serviceOptions = [
 
 export default function RequestForm({ defaultService }: { defaultService?: string }) {
   const router = useRouter();
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
+  const accountSnapshot = useSyncExternalStore(
+    subscribeToAccountChanges,
+    getAccountDataSnapshot,
+    getServerAccountDataSnapshot
+  );
+  const accountData = parseAccountDataSnapshot(accountSnapshot);
+  const savedRequest = accountData.user
+    ? accountData.requests.find(
+        (request) => request.email.toLowerCase() === accountData.user?.email.toLowerCase()
+      )
+    : undefined;
+  const defaults = {
+    name: accountData.user?.name ?? savedRequest?.name ?? '',
+    email: accountData.user?.email ?? savedRequest?.email ?? '',
+    phone: savedRequest?.phone ?? '',
     serviceType: defaultService ?? '',
     schedule: '',
     notes: '',
-  });
+  };
+  const [formOverrides, setFormOverrides] = useState<Partial<typeof defaults>>({});
+  const form = { ...defaults, ...formOverrides };
+  const [error, setError] = useState('');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormOverrides((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const params = new URLSearchParams(form);
-    router.push(`/request/confirmation?${params.toString()}`);
+    try {
+      saveServiceRequest({
+        ...form,
+        id: `${Date.now()}`,
+        email: form.email.trim().toLowerCase(),
+        createdAt: new Date().toISOString(),
+      });
+      const params = new URLSearchParams(form);
+      router.push(`/request/confirmation?${params.toString()}`);
+    } catch (caughtError) {
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : 'Unable to save your request. Please try again.'
+      );
+    }
   };
 
   return (
@@ -135,6 +170,12 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
           className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
       </div>
+
+      {error && (
+        <p role="alert" className="text-red-700">
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"

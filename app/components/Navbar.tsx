@@ -2,18 +2,50 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import {
+  ACCOUNT_CHANGE_EVENT,
+  getAccountData,
+  type AccountUser,
+} from '../lib/accountStorage';
 
-const links = [
+const primaryLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/request', label: 'Request a Service' },
   { href: '/volunteer', label: 'Volunteer' },
   { href: '/donate', label: 'Donate', donate: true },
-  { href: '/login', label: 'Log in' },
 ];
+
+type NavigationLink = {
+  href: string;
+  label: string;
+  donate?: boolean;
+  account?: boolean;
+};
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [user, setUser] = useState<AccountUser | null>(null);
+
+  useEffect(() => {
+    const updateUser = () => setUser(getAccountData().user);
+    updateUser();
+    window.addEventListener(ACCOUNT_CHANGE_EVENT, updateUser);
+    window.addEventListener('storage', updateUser);
+
+    return () => {
+      window.removeEventListener(ACCOUNT_CHANGE_EVENT, updateUser);
+      window.removeEventListener('storage', updateUser);
+    };
+  }, []);
+
+  const links: NavigationLink[] = [
+    ...primaryLinks,
+    user
+      ? { href: '/account', label: 'Account', account: true }
+      : { href: '/login', label: 'Log in' },
+  ];
 
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -29,7 +61,7 @@ export default function Navbar() {
           aria-label="Primary navigation"
           className="flex flex-wrap items-center gap-1"
         >
-          {links.map(({ href, label, donate }) => {
+          {links.map(({ href, label, donate, account }) => {
             const isActive =
               href === '/'
                 ? pathname === '/'
@@ -41,7 +73,7 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
-                className={`primary-nav-link${donate ? ' primary-nav-donate' : ''}`}
+                className={`primary-nav-link${donate ? ' primary-nav-donate' : ''}${account ? ' primary-nav-account' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {label}
