@@ -2,10 +2,11 @@
 
 **Course:** CPRE 3290 / SE 3290: Software Project Management (Fall 2026)  
 **Team 26:** Schuyler Ridenour (`ridsch`) & Mia Vogel (`mrvogel`)  
-**Live Deployment:** [https://cpre-3290-best-community-service-pr.vercel.app/](https://cpre-3290-best-community-service-pr.vercel.app/)
+**Live Deployment:** [https://cpre-3290-best-community-service-pr.vercel.app/](https://cpre-3290-best-community-service-pr.vercel.app/)  
+**Figma UI Prototype (`SCR-1.0` – `SCR-5.1`):** [Interactive Figma Prototype](https://www.figma.com/proto/xb1cV1tYLYQPxaajvhmvzN/Figma-Main-Project-Prototype-1)
 
 ## Overview
-A responsive, WCAG 2.1 AA-accessible web portal prototype for **Best Community Service**, a local 501(c)(3) non-profit organization. The platform connects community members with accessible spaces, free volunteer-led classes, and compassionate assistance.
+A responsive, WCAG 2.1 AA-accessible web portal prototype for **Best Community Service**, a local 501(c)(3) non-profit organization. The platform connects community members with accessible spaces, free volunteer-led classes, and compassionate assistance. Screen IDs (`SCR-1.0` through `SCR-5.1`) map directly to the linked Figma prototype and IEEE SRS Traceability Matrix.
 
 ### Core Features & Service Groups
 * **Event & Space Rentals (`SCR-2.1`, `SCR-3.0`):** Browse venue capacities, equipment add-ons, and catering packages for weddings, meetings, and memorials.
