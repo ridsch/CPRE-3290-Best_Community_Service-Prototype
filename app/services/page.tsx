@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import ServiceIcon from '../components/ServiceIcon';
 
 const services = [
   {
     id: 'space-rental',
     title: 'Event & Space Rental',
     category: 'Event Spaces',
+    icon: 'events' as const,
     description:
       'Perfect for weddings, meetings, funerals, and community gatherings. Includes equipment rental and catering options.',
     link: '/services/space-rental',
@@ -16,6 +18,7 @@ const services = [
     id: 'classes',
     title: 'In-House Classes',
     category: 'Free Workshops',
+    icon: 'learning' as const,
     description:
       'Volunteer-led Spanish language courses, arts & crafts, and painting workshops. Free of charge.',
     link: '/services/classes',
@@ -24,6 +27,7 @@ const services = [
     id: 'care-transit',
     title: 'External Care & Transit Assistance',
     category: 'Care & Transit',
+    icon: 'care' as const,
     description:
       'In-home care for elderly & handicapped, plus shuttle and ride services. Subsidized or free.',
     link: '/services/care-transit',
@@ -45,6 +49,7 @@ export default function ServicesPage() {
       <section className="py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
+            <p className="section-eyebrow">Find the right support</p>
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Service Directory</h1>
             <p className="text-lg text-gray-600">Explore our community services</p>
           </div>
@@ -69,19 +74,24 @@ export default function ServicesPage() {
             {filteredServices.map((service) => (
               <div
                 key={service.id}
-                className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+                className="service-card service-directory-card bg-white"
               >
-                <div className="p-6 flex flex-col flex-1">
-                  <span className="inline-block px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 mb-3 self-start">
-                    {service.category}
-                  </span>
-                  <h2 className="text-xl font-bold text-gray-900 mb-3">{service.title}</h2>
+                <div className="service-card-content">
+                  <div className="service-card-heading">
+                    <span className={`service-icon-badge service-icon-${service.icon}`}>
+                      <ServiceIcon name={service.icon} />
+                    </span>
+                    <span className="service-category-badge">
+                      {service.category}
+                    </span>
+                  </div>
+                  <h2 className="mb-3 text-xl font-bold text-gray-900">{service.title}</h2>
                   <p className="text-gray-600 mb-4 flex-1">{service.description}</p>
                   <Link
                     href={service.link}
-                    className="inline-block text-blue-600 hover:text-blue-700 font-semibold"
+                    className="service-card-link font-semibold"
                   >
-                    View Details →
+                    View details <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </div>
