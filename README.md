@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Best Community Service — Web Application Prototype
 
-## Getting Started
+**Course:** CPRE 3290 / SE 3290: Software Project Management (Fall 2026)  
+**Team 26:** Schuyler Ridenour (`ridsch`) & Mia Vogel (`mrvogel`)  
+**Live Deployment:** [https://cpre-3290-best-community-service-pr.vercel.app/](https://cpre-3290-best-community-service-pr.vercel.app/)
 
-First, run the development server:
+## Overview
+A responsive, WCAG 2.1 AA-accessible web portal prototype for **Best Community Service**, a local 501(c)(3) non-profit organization. The platform connects community members with accessible spaces, free volunteer-led classes, and compassionate assistance.
+
+### Core Features & Service Groups
+* **Event & Space Rentals (`SCR-2.1`, `SCR-3.0`):** Browse venue capacities, equipment add-ons, and catering packages for weddings, meetings, and memorials.
+* **In-House Classes (`SCR-2.2`, `SCR-3.0`):** Free volunteer-led Spanish language, arts & crafts, and painting workshops.
+* **External Care & Transit Assistance (`SCR-2.3`, `SCR-3.0`):** Free and subsidized in-home care for elderly and handicapped residents plus medical/grocery shuttle scheduling.
+* **Community Donations (`SCR-4.0`, `SCR-4.1`):** One-time and recurring donations with anonymous donor PII protection and 501(c)(3) receipt generation.
+* **Needs Finder & Volunteer Onboarding (`SCR-3.0`, `SCR-5.0`, `SCR-5.1`):** Guided service matching quiz, member login, and volunteer registration.
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
